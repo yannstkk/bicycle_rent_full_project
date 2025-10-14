@@ -1,5 +1,7 @@
 package yani;
 
+import yani.tests.vehicle;
+
 public class Station {
 
     private int id;
@@ -12,7 +14,7 @@ public class Station {
 
     }
 
-    public void notifyDepot(Velo velo){
+    public void notifyDepot(vehicle vehicle){
 
 
     }
