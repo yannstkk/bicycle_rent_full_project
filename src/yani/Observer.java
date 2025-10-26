@@ -1,7 +1,6 @@
 package yani;
 
 public interface Observer {
-    
-    public void upDate();
-
+    void update(Station station, String action); 
+    // "rent", "park", "stolen" pour notifier
 }

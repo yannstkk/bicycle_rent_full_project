@@ -2,32 +2,45 @@ package Mehdi;
 
 import yani.Station;
 
+
 public class User {
     private String firstName;
     private String lastName;
     private double balance;
     private Vehicule rentedVehicule;
 
-    public void rent(Station station, Vehicule vehicule) {
-        double price = vehicule.getPrice();
-        if (!station.isEmpty()) {
-            if (this.balance >= price) {
-                this.balance -= price;
-                this.rentedVehicule = vehicule;
+    public User(String firstName, String lastName, double balance) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.balance = balance;
+        this.rentedVehicule = null;
+    }
 
-                // check if user already has a vehicule
+    public void rent(Station station) {
+        if (rentedVehicule == null && !station.isEmpty()) {
+            Vehicule vehicule = station.rentVehicule();
+            if (vehicule != null) {
+                double price = vehicule.getPrice();
+                if (this.balance >= price) {
+                    this.balance -= price;
+                    this.rentedVehicule = vehicule;
+                } else {
+
+                    station.parkVehicule(vehicule);
+                }
             }
-        } else {
-            // he doesn't have sufficient money to rent
         }
     }
 
     public void park(Station s) {
-        if (rentedVehicule != null) {
-            if (!s.isFull()) {
-                s.parkVehicule(this.rentedVehicule);
-                this.rentedVehicule = null;
-            }
+        if (rentedVehicule != null && !s.isFull()) {
+            s.parkVehicule(rentedVehicule);
+            this.rentedVehicule = null;
         }
+    }
+
+    // Getters
+    public Vehicule getRentedVehicule() {
+        return rentedVehicule;
     }
 }

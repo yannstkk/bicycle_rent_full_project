@@ -2,7 +2,7 @@ package Mehdi;
 
 public enum State {
     UNDER_REPAIR,
-    IS_USE,
+    IN_USE,  
     STOLEN,
     PARKED;
 }
